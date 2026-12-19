@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JAVIS - Personal AI Assistant</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@400;500;700;900&family=Fira+Code:wght@400;500&display=swap"
+    rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+  <!-- Futuristic HUD Scanlines / Overlay -->
+  <div class="hud-overlay"></div>
+  <div class="hud-grid"></div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="pulsing-dot green"></div>
+        <span class="system-status-text">JAVIS SYSTEM SECURE [v1.0.0]</span>
+      </div>
+      <div class="header-center">
+        <h1 class="glow-text">J A V I S</h1>
+      </div>
+      <div class="header-right">
+        <div id="hud-time" class="hud-timestamp">00:00:00</div>
+        <div id="hud-date" class="hud-datestamp">00.00.0000</div>
+      </div>
+    </header>
+
+    <!-- Dashboard Content Grid -->
+    <main class="dashboard-grid">
+
+      <!-- Left Column: Chat Console -->
+      <section class="panel console-panel" id="chat-panel">
+        <div class="panel-header">
+          <div class="panel-tag">&lt; CONSOLE_LOG &gt;</div>
+          <h2>Interaction Log</h2>
+        </div>
+        <div class="panel-body">
+          <div id="chat-log" class="chat-log">
+            <!-- Greetings / System Info will load here -->
+            <div class="message system-msg">
+              <span class="msg-timestamp">[00:00:00]</span>
+              <span class="msg-sender">SYS_INIT:</span> Establishing core interface connection...
+            </div>
+            <div class="message system-msg">
+              <span class="msg-timestamp">[00:00:00]</span>
+              <span class="msg-sender">SYS_INIT:</span> Speech Synthesis and Recognition engines online.
+            </div>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <form id="chat-form" class="input-form">
+
+            <div class="chatgpt-input-bar">
+
+              <label for="pdfUpload" class="upload-btn">+</label>
+              <input type="file" id="pdfUpload" accept=".pdf" hidden>
+
+              <input type="text" id="chat-input" placeholder="Ask anything" autocomplete="off">
+
+              <button type="submit" class="voice-btn">➤</button>
+
+
+            </div>
+
+          </form>
+        </div>
+      </section>
+
+      <!-- Center Column: Holographic Core -->
+      <section class="core-panel">
+        <div class="core-visualizer-container">
+          <!-- Concentric Holographic Rings -->
+          <div class="hud-ring ring-outer spin-cw"></div>
+          <div class="hud-ring ring-middle spin-ccw"></div>
+          <div class="hud-ring ring-inner spin-cw"></div>
+          <div class="hud-ring ring-data">
+            <div class="data-tick"></div>
+            <div class="data-tick"></div>
+            <div class="data-tick"></div>
+            <div class="data-tick"></div>
+          </div>
+
+          <!-- Central Pulse Core Trigger -->
+          <button id="core-trigger" class="core-pulse-btn" aria-label="Activate Voice Command">
+            <div class="core-inner-glow"></div>
+            <div class="core-core"></div>
+            <!-- Audio Waves (Active during speech outputs/listening) -->
+            <div class="voice-wave-container" id="waveform-visualizer">
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Mode Indicator / Controls -->
+        <div class="core-controls">
+          <div class="assistant-status-box">
+            <div class="status-label">ASSISTANT STATUS</div>
+            <div id="assistant-status" class="status-value idle">IDLE</div>
+          </div>
+
+          <div class="continuous-listen-box">
+            <label class="switch-container">
+              <input type="checkbox" id="continuous-listen-toggle">
+              <span class="switch-slider"></span>
+            </label>
+            <div class="switch-label">
+              <span class="primary-label">Voice Activation Mode</span>
+              <span class="secondary-label">Listens for "Hey Javis" or "Javis"</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Widgets -->
+      <section class="panel widgets-panel">
+
+        <!-- Reminders Widget -->
+        <div class="widget-section" id="widget-reminders">
+          <div class="panel-header compact">
+            <div class="panel-tag">&lt; REMINDERS_SEC &gt;</div>
+            <h3>Active Reminders</h3>
+          </div>
+          <div class="widget-body" id="reminders-list">
+            <div class="no-data">No active reminders scheduled.</div>
+          </div>
+        </div>
+
+        <!-- Notes Widget -->
+        <div class="widget-section" id="widget-notes">
+          <div class="panel-header compact">
+            <div class="panel-tag">&lt; NOTES_SEC &gt;</div>
+            <h3>Saved Notes</h3>
+          </div>
+          <div class="widget-body notes-scroller" id="notes-list">
+            <div class="no-data">No notes found.</div>
+          </div>
+        </div>
+
+        <!-- Settings Widget -->
+        <div class="widget-section" id="widget-settings">
+          <div class="panel-header compact">
+            <div class="panel-tag">&lt; SYSTEM_CONF &gt;</div>
+            <h3>Assistant Configuration</h3>
+          </div>
+          <div class="widget-body settings-body">
+            <!-- API Key Input -->
+            <div class="setting-group">
+              <label for="gemini-key">Gemini API Key</label>
+              <div class="api-key-input-container">
+                <input type="password" id="gemini-key" placeholder="Enter API Key...">
+                <button type="button" id="save-key-btn" class="mini-btn">SAVE</button>
+              </div>
+            </div>
+
+            <!-- Voice Selection -->
+            <div class="setting-group">
+              <label for="voice-select">Synthesis Voice</label>
+              <select id="voice-select">
+                <option value="">Default System Voice</option>
+              </select>
+            </div>
+
+            <!-- Voice Pitch / Rate Adjusters -->
+            <div class="setting-row">
+              <div class="setting-group compact">
+                <label for="voice-pitch">Pitch</label>
+                <div class="slider-val-container">
+                  <input type="range" id="voice-pitch" min="0.5" max="2.0" step="0.1" value="1.0">
+                  <span id="pitch-val">1.0</span>
+                </div>
+              </div>
+              <div class="setting-group compact">
+                <label for="voice-rate">Speed</label>
+                <div class="slider-val-container">
+                  <input type="range" id="voice-rate" min="0.5" max="2.0" step="0.1" value="1.0">
+                  <span id="rate-val">1.0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Audio Diagnostics -->
+            <button type="button" id="sound-test-btn" class="glass-button">TEST SOUND SYSTEMS</button>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Note Reading Modal -->
+  <div class="modal" id="note-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="note-modal-title">Note Detail</h3>
+        <button id="close-modal-btn" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <pre id="note-modal-content"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript file -->
+  <script src="index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "javis-assistant",
+  "version": "1.0.0",
+  "description": "Voice-enabled personal AI assistant inspired by J.A.R.V.I.S.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "multer": "^2.2.0",
+    "pdf-parse": "^2.4.5"
+  },
+  "private": true
+}
